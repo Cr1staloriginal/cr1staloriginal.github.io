@@ -168,9 +168,12 @@ const year=document.getElementById('year');if(year)year.textContent=String(new D
  const list=document.getElementById('github-repositories'),languages=document.getElementById('github-languages');
  if(!list&&!languages)return;
  try{
-  const response=await fetch('https://api.github.com/users/Cr1staloriginal/repos?sort=updated&per_page=6',{headers:{Accept:'application/vnd.github+json'}});
+  const response=await fetch('https://api.github.com/users/Cr1staloriginal/repos?sort=updated&per_page=100',{headers:{Accept:'application/vnd.github+json'}});
   if(!response.ok)throw new Error('GitHub API unavailable');
   const repos=await response.json();
+  const totals={stars:repos.reduce((sum,repo)=>sum+Number(repo.stargazers_count||0),0),forks:repos.reduce((sum,repo)=>sum+Number(repo.forks_count||0),0)};
+  const stats=document.getElementById('github-stats');
+  if(stats){[['Звёзды',totals.stars],['Форки',totals.forks]].forEach(([label,value])=>{const card=document.createElement('div'),number=document.createElement('strong'),caption=document.createElement('span');number.textContent=Number(value).toLocaleString('ru-RU');caption.textContent=label;card.append(number,caption);stats.append(card);});}
   if(list){
    list.replaceChildren();
    repos.forEach(repo=>{
