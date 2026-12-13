@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "lastUpdated": "2026-12-13",
+  "status": {
+    "label": "Развиваю Cr1stalik Portfolio 4.0",
+    "state": "В разработке",
+    "description": "Обновляю кейсы проектов, добавляю блог, PWA, поиск по проектам и расширенные публичные данные GitHub. Изменения проходят проверку в отдельной ветке до публикации."
+  },
+  "focus": [
+    {
+      "name": "Cr1stalik Portfolio 4.0",
+      "kind": "Личный проект",
+      "state": "В разработке",
+      "url": "https://github.com/Cr1staloriginal/cr1staloriginal.github.io"
+    },
+    {
+      "name": "Phoenix RP",
+      "kind": "Android · Kotlin",
+      "state": "Разработка и тестирование",
+      "url": "https://github.com/Cr1staloriginal/Phoenix-_RP"
+    },
+    {
+      "name": "Paw Art Studio",
+      "kind": "Клиентский проект",
+      "state": "Поддержка и развитие",
+      "url": "https://pawartstudio.store"
+    },
+    {
+      "name": "Fluffy",
+      "kind": "Discord · Python",
+      "state": "Развитие проекта",
+      "url": "https://github.com/Cr1staloriginal/Fluffy"
+    }
+  ],
+  "links": {
+    "github": "https://github.com/Cr1staloriginal",
+    "telegram": "https://t.me/cr1staloriginal",
+    "discord": "https://discord.com/users/1097906739552206938"
+  }
+}
