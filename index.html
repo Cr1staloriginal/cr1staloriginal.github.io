@@ -8,6 +8,8 @@
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cr1stalik">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +27,7 @@
 
     <button class="menu-toggle" id="menu-toggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav id="site-nav">
-        <a href="#about">Обо мне</a><a href="#capabilities">Что умею</a><a href="#skills">Стек</a><a href="#projects">Проекты</a><a href="roadmap.html">Roadmap</a><a href="updates.html">Обновления</a><a href="#journey">Мой путь</a><a href="#contacts">Контакты</a>
+        <a href="#about">Обо мне</a><a href="#capabilities">Что умею</a><a href="#skills">Стек</a><a href="#projects">Проекты</a><a href="roadmap.html">Roadmap</a><a href="blog.html">Блог</a><a href="updates.html">Обновления</a><a href="#journey">Мой путь</a><a href="#contacts">Контакты</a>
     </nav>
 </header>
 
@@ -134,8 +136,8 @@
     <div class="section-kicker">04 / SELECTED WORK</div>
     <h2>Проекты и <span class="gradient-text">клиентская разработка</span></h2>
     <p class="section-text projects-intro">Собственные проекты, эксперименты и работа, выполненная на заказ. В каждой карточке — моя роль и проверяемые ссылки.</p>
-    <div class="projects-grid">
-        <article class="project glass project-featured">
+    <div class="project-tools"><label for="project-search">Поиск по проектам</label><input id="project-search" type="search" placeholder="Название, технология или описание…"><div class="project-filters" role="group" aria-label="Фильтр проектов"><button type="button" class="filter-chip is-active" data-project-filter="all" aria-pressed="true">Все</button><button type="button" class="filter-chip" data-project-filter="bot" aria-pressed="false">Боты</button><button type="button" class="filter-chip" data-project-filter="web" aria-pressed="false">Web</button><button type="button" class="filter-chip" data-project-filter="client" aria-pressed="false">Клиентские</button><button type="button" class="filter-chip" data-project-filter="android" aria-pressed="false">Android</button><button type="button" class="filter-chip" data-project-filter="experiment" aria-pressed="false">Эксперименты</button></div><p id="project-filter-status" aria-live="polite">Показаны все проекты.</p></div><div class="projects-grid">
+        <article class="project glass project-featured" data-project-category="bot">
             <small>01 · OWN PROJECT · DISCORD / PYTHON</small>
             <h3>Fluffy</h3>
             <p>Многофункциональный Discord-бот для сообществ: модерация и защита, верификация, тикеты, RP-команды, мини-игры и интеграции. Отдельная страница рассказывает о проекте и его структуре.</p>
@@ -143,14 +145,14 @@
             <a href="fluffy.html">Изучить проект ↗</a>
             <a href="https://github.com/Cr1staloriginal/Fluffy" target="_blank" rel="noopener noreferrer">Исходный код ↗</a>
         </article>
-        <article class="project glass">
+        <article class="project glass" data-project-category="web">
             <small>02 · PERSONAL PROJECT · WEB</small>
             <h3>Cr1stalik Portfolio</h3>
             <p>Личный сайт разработчика: адаптивный интерфейс, анимации, интерактивный терминал, публичная статистика GitHub и синхронизация аватара Discord.</p>
             <div class="tags"><i>HTML</i><i>CSS</i><i>JavaScript</i><i>GitHub Actions</i></div>
             <a href="https://github.com/Cr1staloriginal/cr1staloriginal.github.io" target="_blank" rel="noopener noreferrer">Исходный код ↗</a>
         </article>
-        <article class="project glass">
+        <article class="project glass" data-project-category="client web">
             <small>03 · CLIENT PROJECT · WEB</small>
             <h3>Paw Art Studio</h3>
             <p>Сайт студии, разработанный на заказ. В репозитории описаны регистрация, подтверждение email, личный кабинет, кошелёк, промокоды, реферальная система и админ-панель. Это клиентская работа, а не мой собственный продукт.</p>
@@ -159,7 +161,7 @@
             <a href="paw-art-studio.html">Кейс проекта ↗</a>
             <a href="https://github.com/Cr1staloriginal/Paw_Art_Studio_site" target="_blank" rel="noopener noreferrer">Репозиторий ↗</a>
         </article>
-        <article class="project glass">
+        <article class="project glass" data-project-category="android">
             <small>04 · PERSONAL PROJECT · ANDROID</small>
             <h3>Phoenix RP</h3>
             <p>Нативное Android-приложение на Kotlin для независимых RP-историй, редактирования персонажей, локальной памяти и импорта материалов Fandom. Локальный запуск GGUF-моделей пока находится в разработке.</p>
@@ -167,7 +169,7 @@
             <a href="phoenix-rp.html">Изучить кейс ↗</a>
             <a href="https://github.com/Cr1staloriginal/Phoenix-_RP" target="_blank" rel="noopener noreferrer">Исходный код ↗</a>
         </article>
-        <article class="project glass">
+        <article class="project glass" data-project-category="experiment web">
             <small>05 · EXPERIMENT · WEB</small>
             <h3>SongID</h3>
             <p>Экспериментальный веб-прототип с интерфейсом загрузки и поиска треков и идеей классификации музыкальных жанров. Представлен как эксперимент, а не как готовый коммерческий сервис.</p>
@@ -180,6 +182,7 @@
 
 <section id="now" class="section glass reveal"><div class="section-kicker">08 / NOW BUILDING</div><h2>Сейчас <span class="gradient-text">в работе</span></h2><div class="now-status" id="now-status"><span class="now-indicator"></span><div><strong>Загружаю статус…</strong><p>Публичная информация обновляется из репозитория.</p></div></div><div class="now-focus" id="now-focus"><p class="github-footnote">Загружаю активные направления…</p></div><div class="now-links"><a href="roadmap.html">Полный Roadmap ↗</a><a href="updates.html">Обновления и достижения ↗</a></div></section>
 
+<section id="blog-preview" class="section reveal"><div class="section-kicker">09 / DEVELOPER NOTES</div><h2>Заметки о <span class="gradient-text">разработке</span></h2><p class="section-text">Разборы технических решений, инструментов и опыта работы над проектами.</p><div id="blog-preview-list" class="blog-preview-grid"><p class="github-footnote">Загружаю публикации…</p></div><a class="btn secondary" href="blog.html">Все публикации ↗</a></section>
 <section id="workflow" class="section reveal"><div class="section-kicker">09 / WORKFLOW</div><h2>Как я подхожу <span class="gradient-text">к работе</span></h2><div class="workflow-grid">
 <article><span>01</span><h3>Разбираюсь</h3><p>Уточняю задачу, выделяю функции и продумываю структуру.</p></article>
 <article><span>02</span><h3>Собираю</h3><p>Реализую небольшими частями и проверяю, как они работают вместе.</p></article>
@@ -191,7 +194,7 @@
 <article class="timeline-item"><div class="timeline-marker"></div><div class="timeline-date">2025</div><h3>Боты и веб-проекты</h3><p>Практиковался в создании ботов, интерфейсов, работе с API и базами данных.</p></article>
 <article class="timeline-item"><div class="timeline-marker"></div><div class="timeline-date">2026 · СЕЙЧАС</div><h3>Структура и качество</h3><p>Развиваю Fluffy и уделяю больше внимания архитектуре и удобству использования.</p></article></div></section>
 
-<section id="github" class="section reveal"><div class="section-kicker">07 / OPEN SOURCE</div><h2>Жизнь на <span class="gradient-text">GitHub</span></h2><div class="github-panel glass"><div class="github-profile"><div class="github-avatar">C<span>✦</span></div><div><h3>Cr1staloriginal</h3><p>Проекты, эксперименты и исходный код</p><a href="https://github.com/Cr1staloriginal" target="_blank" rel="noopener noreferrer">Открыть профиль ↗</a></div></div><div class="github-stats" id="github-stats" aria-live="polite"><div><strong>—</strong><span>Репозитории</span></div><div><strong>—</strong><span>Подписчики</span></div><div><strong>—</strong><span>Подписки</span></div></div><p class="github-footnote" id="github-note">Загрузка публичных данных GitHub…</p><div class="github-dashboard"><div><h3>Недавно обновлялись</h3><div id="github-repositories" class="github-repositories"><p class="github-footnote">Загружаю публичные репозитории…</p></div></div><div><h3>Языки в последних репозиториях</h3><div id="github-languages" class="github-languages"><p class="github-footnote">Данные появятся после загрузки репозиториев.</p></div></div></div></div><p class="section-text github-honesty">Используются публичные данные GitHub API. Это не график вклада и не оценка уровня разработчика.</p></section>
+<section id="github" class="section reveal"><div class="section-kicker">07 / OPEN SOURCE</div><h2>Жизнь на <span class="gradient-text">GitHub</span></h2><div class="github-panel glass"><div class="github-profile"><div class="github-avatar">C<span>✦</span></div><div><h3>Cr1staloriginal</h3><p>Проекты, эксперименты и исходный код</p><a href="https://github.com/Cr1staloriginal" target="_blank" rel="noopener noreferrer">Открыть профиль ↗</a></div></div><div class="github-stats" id="github-stats" aria-live="polite"><div><strong>—</strong><span>Репозитории</span></div><div><strong>—</strong><span>Подписчики</span></div><div><strong>—</strong><span>Подписки</span></div></div><div class="github-contributions"><h3>График публичной активности</h3><img src="https://ghchart.rshah.org/7c9cff/Cr1staloriginal" alt="График публичных вкладов Cr1staloriginal на GitHub" loading="lazy" decoding="async" referrerpolicy="no-referrer"><p class="github-footnote">График предоставляется внешним сервисом GitHub Chart; это не оценка уровня разработчика.</p></div><p class="github-footnote" id="github-note">Загрузка публичных данных GitHub…</p><div class="github-dashboard"><div><h3>Недавно обновлялись</h3><div id="github-repositories" class="github-repositories"><p class="github-footnote">Загружаю публичные репозитории…</p></div></div><div><h3>Языки в последних репозиториях</h3><div id="github-languages" class="github-languages"><p class="github-footnote">Данные появятся после загрузки репозиториев.</p></div></div></div></div><p class="section-text github-honesty">Используются публичные данные GitHub API. Это не график вклада и не оценка уровня разработчика.</p></section>
 
 <section id="contacts" class="section glass reveal">
 
@@ -243,7 +246,7 @@
 
 </section>
 
-<footer><div><a class="footer-brand" href="#home">Cr1stalik<span>.</span></a><p>Сделано с любопытством и кодом.</p></div><div class="footer-right"><span>© <span id="year">2026</span> Cr1stalik</span><a href="updates.html">Обновления</a><button class="terminal-trigger" id="terminal-trigger" type="button">⌘ terminal</button><button class="appearance-trigger" id="appearance-trigger" type="button" aria-expanded="false" aria-controls="appearance-panel">◐ Вид</button><a href="#home">Наверх ↑</a></div><div class="appearance-panel" id="appearance-panel" hidden><span>Оформление</span><button type="button" data-theme-choice="signature" aria-label="Фирменная тема">Фирменная</button><button type="button" data-theme-choice="violet" aria-label="Фиолетовая тема">Violet</button><button type="button" data-theme-choice="ocean" aria-label="Синяя тема">Ocean</button><button type="button" id="particles-toggle" aria-pressed="true">Частицы: вкл.</button></div></footer>
+<footer><div><a class="footer-brand" href="#home">Cr1stalik<span>.</span></a><p>Сделано с любопытством и кодом.</p></div><div class="footer-right"><span>© <span id="year">2026</span> Cr1stalik</span><a href="blog.html">Блог</a><a href="updates.html">Обновления</a><button class="terminal-trigger" id="terminal-trigger" type="button">⌘ terminal</button><button class="appearance-trigger" id="appearance-trigger" type="button" aria-expanded="false" aria-controls="appearance-panel">◐ Вид</button><a href="#home">Наверх ↑</a></div><div class="appearance-panel" id="appearance-panel" hidden><span>Оформление</span><button type="button" data-theme-choice="signature" aria-label="Фирменная тема">Фирменная</button><button type="button" data-theme-choice="violet" aria-label="Фиолетовая тема">Violet</button><button type="button" data-theme-choice="ocean" aria-label="Синяя тема">Ocean</button><button type="button" id="particles-toggle" aria-pressed="true">Частицы: вкл.</button></div></footer>
 <div class="terminal-overlay" id="terminal-overlay" hidden><section class="terminal-window" role="dialog" aria-modal="true" aria-labelledby="terminal-title"><div class="terminal-titlebar"><div><span></span><span></span><span></span><b id="terminal-title">cr1stalik@portfolio:~</b></div><button type="button" id="terminal-close" aria-label="Закрыть терминал">×</button></div><div class="terminal-output" id="terminal-output"><p>Cr1stalik interactive shell <span>v1.0</span></p><p>Напиши <b>help</b>, чтобы посмотреть команды.</p></div><form id="terminal-form" class="terminal-form"><label for="terminal-input">visitor@cr1stalik:~$</label><input id="terminal-input" autocomplete="off" spellcheck="false"><button type="submit">↵</button></form><div class="terminal-hint">ESC — закрыть · help, about, stack, projects, roadmap, github, status, updates, theme, clear</div></section></div>
 
 <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>

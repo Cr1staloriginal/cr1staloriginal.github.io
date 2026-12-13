@@ -168,9 +168,12 @@ const year=document.getElementById('year');if(year)year.textContent=String(new D
  const list=document.getElementById('github-repositories'),languages=document.getElementById('github-languages');
  if(!list&&!languages)return;
  try{
-  const response=await fetch('https://api.github.com/users/Cr1staloriginal/repos?sort=updated&per_page=6',{headers:{Accept:'application/vnd.github+json'}});
+  const response=await fetch('https://api.github.com/users/Cr1staloriginal/repos?sort=updated&per_page=100',{headers:{Accept:'application/vnd.github+json'}});
   if(!response.ok)throw new Error('GitHub API unavailable');
   const repos=await response.json();
+  const totals={stars:repos.reduce((sum,repo)=>sum+Number(repo.stargazers_count||0),0),forks:repos.reduce((sum,repo)=>sum+Number(repo.forks_count||0),0)};
+  const stats=document.getElementById('github-stats');
+  if(stats){[['Звёзды',totals.stars],['Форки',totals.forks]].forEach(([label,value])=>{const card=document.createElement('div'),number=document.createElement('strong'),caption=document.createElement('span');number.textContent=Number(value).toLocaleString('ru-RU');caption.textContent=label;card.append(number,caption);stats.append(card);});}
   if(list){
    list.replaceChildren();
    repos.forEach(repo=>{
@@ -295,3 +298,58 @@ Object.assign(commands,{
   if(!opened&&feedback)feedback.textContent='Если Telegram не открылся, используй контактную ссылку Telegram выше и скопируй сообщение.';
  });
 })();
+
+
+// Portfolio 4.0 — client-side project search and filters.
+(function(){
+ const cards=[...document.querySelectorAll('[data-project-category]')];
+ const search=document.getElementById('project-search');
+ const filters=[...document.querySelectorAll('[data-project-filter]')];
+ const status=document.getElementById('project-filter-status');
+ if(!cards.length)return;
+ let active='all';
+ const apply=()=>{
+  const query=(search?.value||'').trim().toLocaleLowerCase('ru-RU');let count=0;
+  cards.forEach(card=>{
+   const categories=(card.dataset.projectCategory||'').split(' ');
+   const visible=(active==='all'||categories.includes(active))&&(!query||card.textContent.toLocaleLowerCase('ru-RU').includes(query));
+   card.hidden=!visible;if(visible)count++;
+  });
+  if(status)status.textContent='Найдено проектов: '+count+' из '+cards.length+'.';
+ };
+ filters.forEach(button=>button.addEventListener('click',()=>{
+  active=button.dataset.projectFilter||'all';
+  filters.forEach(item=>{const selected=item===button;item.classList.toggle('is-active',selected);item.setAttribute('aria-pressed',String(selected));});
+  apply();
+ }));
+ search?.addEventListener('input',apply);
+})();
+
+// Portfolio 4.0 — public blog preview.
+(async function(){
+ const root=document.getElementById('blog-preview-list');if(!root)return;
+ try{
+  const response=await fetch('data/blog.json',{cache:'no-cache'});if(!response.ok)throw Error('Blog unavailable');
+  const posts=await response.json();root.replaceChildren();
+  posts.slice(0,3).forEach(post=>{
+   const card=document.createElement('article');card.className='blog-preview-card glass';
+   const meta=document.createElement('small');meta.textContent=(post.category||'Заметка')+' · '+(post.date||'');
+   const title=document.createElement('h3');title.textContent=post.title||'Без названия';
+   const summary=document.createElement('p');summary.textContent=post.summary||'';
+   const link=document.createElement('a');link.href='blog.html#'+encodeURIComponent(post.id);link.textContent='Читать ↗';
+   card.append(meta,title,summary,link);root.append(card);
+  });
+ }catch(_){root.textContent='Публикации временно недоступны.';}
+})();
+
+// Progressive Web App install prompt.
+let deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();deferredInstallPrompt=event;
+ if(document.getElementById('pwa-install-button'))return;
+ const button=document.createElement('button');button.id='pwa-install-button';button.className='pwa-install-button';button.type='button';button.textContent='Установить приложение';
+ button.addEventListener('click',async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;button.remove();});
+ document.body.append(button);
+});
+window.addEventListener('appinstalled',()=>document.getElementById('pwa-install-button')?.remove());
+if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
