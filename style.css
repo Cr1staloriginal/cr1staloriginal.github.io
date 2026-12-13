@@ -360,3 +360,24 @@ body[data-theme="signature"][data-season="autumn"]{--purple:#d69b72;--blue:#b887
 body[data-theme="signature"][data-season="autumn"]::before{background:radial-gradient(ellipse at 12% 8%,rgba(166,99,55,.2),transparent 38%),radial-gradient(ellipse at 88% 58%,rgba(140,89,51,.13),transparent 40%),linear-gradient(180deg,#17100c 0%,#1c1510 55%,#080a12 100%)}
 body[data-theme="signature"][data-season="halloween"]{--purple:#bd8be8;--blue:#8e74c6;--cyan:#d7a2ef;--line-hover:rgba(189,139,232,.5)}
 body[data-theme="signature"][data-season="halloween"]::before{background:radial-gradient(ellipse at 12% 8%,rgba(123,63,157,.22),transparent 38%),radial-gradient(ellipse at 88% 58%,rgba(190,105,47,.12),transparent 40%),linear-gradient(180deg,#100b17 0%,#18101e 55%,#080a12 100%)}
+
+/* Always-on seasonal identity: the complete site follows the visitor's calendar. */
+.seasonal-theme-label{display:block;color:var(--text);font:600 .92rem 'Space Grotesk',sans-serif}
+.appearance-panel small{display:block;width:100%;color:var(--muted);font-size:.68rem;line-height:1.6}
+body[data-season="new-year"]{--purple:#a9c8ff;--blue:#79a9ed;--cyan:#b5e8ff;--line-hover:rgba(169,200,255,.52)}
+body[data-season="new-year"]::before{background:radial-gradient(ellipse at 12% 8%,rgba(107,160,255,.24),transparent 38%),radial-gradient(ellipse at 88% 58%,rgba(133,190,255,.16),transparent 40%),linear-gradient(180deg,#080d19 0%,#0b1425 55%,#080a12 100%)}
+body[data-season="winter"]{--purple:#9fc4f2;--blue:#719bd1;--cyan:#b4dff5;--line-hover:rgba(159,196,242,.5)}
+body[data-season="winter"]::before{background:radial-gradient(ellipse at 12% 8%,rgba(107,160,255,.19),transparent 38%),radial-gradient(ellipse at 88% 58%,rgba(133,190,255,.12),transparent 40%),linear-gradient(180deg,#080d19 0%,#0b1425 55%,#080a12 100%)}
+body[data-season="valentine"],body[data-season="march8"]{--purple:#e59ac2;--blue:#b18be9;--cyan:#f1b3d4;--line-hover:rgba(229,154,194,.5)}
+body[data-season="valentine"]::before,body[data-season="march8"]::before{background:radial-gradient(ellipse at 12% 8%,rgba(193,93,145,.2),transparent 38%),radial-gradient(ellipse at 88% 58%,rgba(135,91,177,.13),transparent 40%),linear-gradient(180deg,#120b15 0%,#1a101b 55%,#080a12 100%)}
+body[data-season="spring"]{--purple:#a9c98e;--blue:#8bbca9;--cyan:#b8e4c4;--line-hover:rgba(169,201,142,.5)}
+body[data-season="spring"]::before{background:radial-gradient(ellipse at 12% 8%,rgba(105,166,116,.19),transparent 38%),radial-gradient(ellipse at 88% 58%,rgba(113,181,160,.12),transparent 40%),linear-gradient(180deg,#09130f 0%,#0d1915 55%,#080a12 100%)}
+body[data-season="summer"],body[data-season="russia-day"]{--purple:#77c9d6;--blue:#70aee5;--cyan:#8de5df;--line-hover:rgba(119,201,214,.5)}
+body[data-season="summer"]::before,body[data-season="russia-day"]::before{background:radial-gradient(ellipse at 12% 8%,rgba(49,151,177,.2),transparent 38%),radial-gradient(ellipse at 88% 58%,rgba(76,166,174,.13),transparent 40%),linear-gradient(180deg,#07141a 0%,#0a1a20 55%,#080a12 100%)}
+body[data-season="autumn"],body[data-season="may9"],body[data-season="unity-day"]{--purple:#d69b72;--blue:#b88768;--cyan:#e2bb8c;--line-hover:rgba(214,155,114,.5)}
+body[data-season="autumn"]::before,body[data-season="may9"]::before,body[data-season="unity-day"]::before{background:radial-gradient(ellipse at 12% 8%,rgba(166,99,55,.2),transparent 38%),radial-gradient(ellipse at 88% 58%,rgba(140,89,51,.13),transparent 40%),linear-gradient(180deg,#17100c 0%,#1c1510 55%,#080a12 100%)}
+body[data-season="halloween"]{--purple:#bd8be8;--blue:#8e74c6;--cyan:#e9a35e;--line-hover:rgba(189,139,232,.55)}
+body[data-season="halloween"]::before{background:radial-gradient(ellipse at 12% 8%,rgba(123,63,157,.24),transparent 38%),radial-gradient(ellipse at 88% 58%,rgba(190,105,47,.17),transparent 40%),linear-gradient(180deg,#100b17 0%,#18101e 55%,#080a12 100%)}
+body[data-season="new-year"] .hero-card,body[data-season="new-year"] .section,body[data-season="new-year"] .project,body[data-season="new-year"] .now-focus-card{border-color:rgba(169,200,255,.2)}
+body[data-season="spring"] .hero-card,body[data-season="spring"] .section,body[data-season="spring"] .project{border-color:rgba(169,201,142,.2)}
+body[data-season="halloween"] .hero-card,body[data-season="halloween"] .section,body[data-season="halloween"] .project{border-color:rgba(189,139,232,.22)}
