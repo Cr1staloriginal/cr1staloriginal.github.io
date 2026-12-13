@@ -211,21 +211,37 @@ const year=document.getElementById('year');if(year)year.textContent=String(new D
  }
 })();
 
-/* Theme palette and particle preference are local to this visitor's browser. */
+/* Automatic seasonal palette plus manual appearance controls. */
 (function setupAppearance(){
  const trigger=document.getElementById('appearance-trigger'),panel=document.getElementById('appearance-panel');
- if(!trigger||!panel)return;
- const themeButtons=panel.querySelectorAll('[data-theme-choice]');
- const applyTheme=theme=>{
-  const selected=['signature','violet','ocean'].includes(theme)?theme:'signature';
-  document.body.dataset.theme=selected==='signature'?'':selected;
+ const themeButtons=panel?.querySelectorAll('[data-theme-choice]')||[];
+ const seasonalTheme=()=>{
+  const now=new Date(),month=now.getMonth()+1,day=now.getDate();
+  if((month===12&&day>=15)||(month===1&&day<=10))return 'winter';
+  if(month===2&&day>=10&&day<=16)return 'valentine';
+  if(month===3&&day<=10)return 'spring';
+  if(month===6||month===7||month===8)return 'summer';
+  if(month===10&&day>=20)return 'halloween';
+  if(month===11||(month===10&&day<20)||month===9)return 'autumn';
+  return 'signature';
+ };
+ const applySeason=()=>{
+  const season=seasonalTheme();
+  document.body.dataset.season=season;
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta){const colors={winter:'#101a32',valentine:'#251321',spring:'#14251e',summer:'#10252a',autumn:'#261b13',halloween:'#21152b',signature:'#07070a'};meta.content=colors[season]||colors.signature;}
+ };
+ const applyTheme=mode=>{
+  const selected=['auto','signature','violet','ocean'].includes(mode)?mode:'auto';
+  document.body.dataset.theme=selected==='auto'?'signature':selected;
+  if(selected==='auto')applySeason();else document.body.dataset.season='signature';
   try{localStorage.setItem('cr1stalik-theme',selected);}catch(_){}
   themeButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.themeChoice===selected)));
  };
- let savedTheme='signature';try{savedTheme=localStorage.getItem('cr1stalik-theme')||'signature';}catch(_){}
+ let savedTheme='auto';try{savedTheme=localStorage.getItem('cr1stalik-theme')||'auto';}catch(_){}
  applyTheme(savedTheme);
  themeButtons.forEach(button=>button.addEventListener('click',()=>applyTheme(button.dataset.themeChoice)));
- trigger.addEventListener('click',()=>{
+ if(trigger&&panel)trigger.addEventListener('click',()=>{
   panel.hidden=!panel.hidden;
   trigger.setAttribute('aria-expanded',String(!panel.hidden));
  });
@@ -237,7 +253,7 @@ const year=document.getElementById('year');if(year)year.textContent=String(new D
  };
  applyParticles();
  if(particleButton)particleButton.addEventListener('click',()=>{particlesOn=!particlesOn;try{localStorage.setItem('cr1stalik-particles',particlesOn?'on':'off');}catch(_){}applyParticles();});
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){panel.hidden=true;trigger.setAttribute('aria-expanded','false');trigger.focus();}});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&panel&&!panel.hidden){panel.hidden=true;trigger?.setAttribute('aria-expanded','false');trigger?.focus();}});
 })();
 
 /* Subtle cursor spotlight on pointer devices only; no effect on touch screens. */
