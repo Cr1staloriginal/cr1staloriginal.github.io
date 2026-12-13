@@ -335,3 +335,7 @@ footer{position:relative}.footer-right{flex-wrap:wrap}@media(max-width:600px){.f
 .pwa-install-button{position:fixed;right:18px;bottom:18px;z-index:20;padding:11px 16px;border:1px solid var(--line-hover);border-radius:999px;background:var(--surface-strong);color:var(--text);font:600 .88rem Inter,sans-serif;box-shadow:var(--shadow);cursor:pointer}
 @media(max-width:760px){.blog-preview-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.blog-preview-grid{grid-template-columns:1fr}.pwa-install-button{right:12px;bottom:12px}}
+
+.github-contributions{margin:22px 0;padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(5,8,18,.35)}
+.github-contributions img{display:block;width:100%;height:auto;margin:12px 0;object-fit:contain}
+.github-contributions h3{font-size:1rem}

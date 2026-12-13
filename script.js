@@ -311,7 +311,7 @@ Object.assign(commands,{
  const apply=()=>{
   const query=(search?.value||'').trim().toLocaleLowerCase('ru-RU');let count=0;
   cards.forEach(card=>{
-   const categories=(card.dataset.projectCategory||'').split(/\\s+/);
+   const categories=(card.dataset.projectCategory||'').split(' ');
    const visible=(active==='all'||categories.includes(active))&&(!query||card.textContent.toLocaleLowerCase('ru-RU').includes(query));
    card.hidden=!visible;if(visible)count++;
   });

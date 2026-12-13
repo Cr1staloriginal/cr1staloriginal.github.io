@@ -27,6 +27,7 @@ jobs:
           node --check script.js
           node --check updates.js
           node --check blog.js
+          node --check sw.js
           node --check case-study.js
           node --check backend/server.js
       - name: Validate public JSON data and schemas
