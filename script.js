@@ -217,113 +217,20 @@ const year=document.getElementById('year');if(year)year.textContent=String(new D
  const themeButtons=panel?.querySelectorAll('[data-theme-choice]')||[];
  const seasonalTheme=()=>{
   const now=new Date(),month=now.getMonth()+1,day=now.getDate();
-  if((month===12&&day>=15)||(month===1&&day<=10))return 'winter';
-  if(month===2&&day>=10&&day<=16)return 'valentine';
-  if(month===3&&day<=10)return 'spring';
-  if(month===6||month===7||month===8)return 'summer';
-  if(month===10&&day>=20)return 'halloween';
-  if(month===11||(month===10&&day<20)||month===9)return 'autumn';
-  return 'signature';
+  // Праздничные даты проверяются раньше общих сезонов.
+  if((month===12&&day>=20)||(month===1&&day<=8))return {id:'new-year',name:'Новый год и Рождество',color:'#101a32'};
+  if(month===2&&day>=10&&day<=16)return {id:'valentine',name:'День всех влюблённых',color:'#251321'};
+  if(month===3&&day===8)return {id:'march8',name:'8 Марта',color:'#251321'};
+  if(month===5&&day===9)return {id:'may9',name:'9 Мая',color:'#241b12'};
+  if(month===6&&day===12)return {id:'russia-day',name:'День России',color:'#111c2c'};
+  if(month===11&&day===4)return {id:'unity-day',name:'День народного единства',color:'#241b12'};
+  if(month===10&&day>=20&&day<=31)return {id:'halloween',name:'Halloween',color:'#21152b'};
+  if(month===12||month===1||month===2)return {id:'winter',name:'Зима',color:'#101a32'};
+  if(month>=3&&month<=5)return {id:'spring',name:'Весна',color:'#14251e'};
+  if(month>=6&&month<=8)return {id:'summer',name:'Лето',color:'#10252a'};
+  if(month===9||month===10||month===11)return {id:'autumn',name:'Осень',color:'#261b13'};
+  return {id:'signature',name:'Фирменный сезон',color:'#07070a'};
  };
- const applySeason=()=>{
-  const season=seasonalTheme();
-  document.body.dataset.season=season;
-  const meta=document.querySelector('meta[name="theme-color"]');
-  if(meta){const colors={winter:'#101a32',valentine:'#251321',spring:'#14251e',summer:'#10252a',autumn:'#261b13',halloween:'#21152b',signature:'#07070a'};meta.content=colors[season]||colors.signature;}
- };
- const applyTheme=mode=>{
-  const selected=['auto','signature','violet','ocean'].includes(mode)?mode:'auto';
-  document.body.dataset.theme=selected==='auto'?'signature':selected;
-  if(selected==='auto')applySeason();else document.body.dataset.season='signature';
-  try{localStorage.setItem('cr1stalik-theme',selected);}catch(_){}
-  themeButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.themeChoice===selected)));
- };
- let savedTheme='auto';try{savedTheme=localStorage.getItem('cr1stalik-theme')||'auto';}catch(_){}
- applyTheme(savedTheme);
- themeButtons.forEach(button=>button.addEventListener('click',()=>applyTheme(button.dataset.themeChoice)));
- if(trigger&&panel)trigger.addEventListener('click',()=>{
-  panel.hidden=!panel.hidden;
-  trigger.setAttribute('aria-expanded',String(!panel.hidden));
- });
- const particleButton=document.getElementById('particles-toggle'),particles=document.getElementById('particles-js');
- let particlesOn=true;try{particlesOn=localStorage.getItem('cr1stalik-particles')!=='off';}catch(_){}
- const applyParticles=()=>{
-  if(particles)particles.style.display=particlesOn?'':'none';
-  if(particleButton){particleButton.textContent='Частицы: '+(particlesOn?'вкл.':'выкл.');particleButton.setAttribute('aria-pressed',String(particlesOn));}
- };
- applyParticles();
- if(particleButton)particleButton.addEventListener('click',()=>{particlesOn=!particlesOn;try{localStorage.setItem('cr1stalik-particles',particlesOn?'on':'off');}catch(_){}applyParticles();});
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&panel&&!panel.hidden){panel.hidden=true;trigger?.setAttribute('aria-expanded','false');trigger?.focus();}});
-})();
-
-/* Subtle cursor spotlight on pointer devices only; no effect on touch screens. */
-if(window.matchMedia('(pointer:fine)').matches&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
- let queued=false,lastX=0,lastY=0;
- document.addEventListener('pointermove',event=>{
-  lastX=event.clientX;lastY=event.clientY;
-  if(queued)return;queued=true;
-  requestAnimationFrame(()=>{document.documentElement.style.setProperty('--pointer-x',lastX+'px');document.documentElement.style.setProperty('--pointer-y',lastY+'px');queued=false;});
- },{passive:true});
-}
-
-/* Extra terminal commands for the Portfolio 3.0 sections. */
-Object.assign(commands,{
- help:'Команды: help, about, stack, projects, contact, whoami, ls, pwd, date, roadmap, github, status, updates, achievements, theme, matrix, clear, exit',
- roadmap:'Roadmap: roadmap.html — этапы развития и планы.',
- github:'GitHub Dashboard: публичные репозитории и языки загружаются из GitHub API.',
- status:'Текущий статус и активные проекты находятся в разделе «Сейчас в работе».',
- updates:'История обновлений и подтверждённые этапы: updates.html.',
- achievements:'Достижения показывают только реальные этапы, подтверждённые проектами.',
- theme:'Открой «Вид» внизу страницы, чтобы выбрать фирменную, Violet или Ocean палитру.',
- matrix:'01000011 01110010 01110001 01110011 01110100 01100001 01101100 01101001 01101011 — любопытство превращает идеи в код.'
-});
-
-/* Contact form: use the backend when configured, otherwise prepare a Telegram draft. */
-(function setupContactForm(){
- const form=document.getElementById('contact-form');
- if(!form)return;
- const feedback=document.getElementById('contact-form-feedback');
- form.addEventListener('submit',async event=>{
-  event.preventDefault();
-  const name=(document.getElementById('contact-name')?.value||'').trim();
-  const contact=(document.getElementById('contact-contact')?.value||'').trim();
-  const topic=document.getElementById('contact-topic')?.value||'Другое';
-  const message=(document.getElementById('contact-message')?.value||'').trim();
-  if(!name||!contact||!message){if(feedback)feedback.textContent='Заполни имя, способ связи и сообщение.';return;}
-  const apiSetting=(document.querySelector('meta[name="portfolio-api"]')?.content||'').trim();
-  const apiBase=apiSetting==='same-origin'?'':apiSetting.replace(/\/$/,'');
-  if(apiSetting){
-   if(feedback)feedback.textContent='Отправляю сообщение…';
-   try{
-    const response=await fetch(apiBase+'/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},
-     body:JSON.stringify({name,contact,topic,message,website:''})});
-    const result=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(result.error||'Не удалось отправить сообщение.');
-    if(feedback)feedback.textContent='Сообщение доставлено. Спасибо!';
-    form.reset();
-    return;
-   }catch(error){
-    if(feedback)feedback.textContent=error.message+' Используй прямую ссылку Telegram ниже.';
-    return;
-   }
-  }
-  const draft='Привет! Меня зовут '+name+'.\nКонтакт для ответа: '+contact+'.\nТема: '+topic+'.\n\n'+message;
-  const url='https://t.me/cr1staloriginal?text='+encodeURIComponent(draft);
-  if(feedback)feedback.textContent='Backend пока не подключён. Открываю Telegram с черновиком — проверь его и отправь вручную.';
-  const opened=window.open(url,'_blank','noopener,noreferrer');
-  if(!opened&&feedback)feedback.textContent='Если Telegram не открылся, используй контактную ссылку Telegram выше и скопируй сообщение.';
- });
-})();
-
-
-// Portfolio 4.0 — client-side project search and filters.
-(function(){
- const cards=[...document.querySelectorAll('[data-project-category]')];
- const search=document.getElementById('project-search');
- const filters=[...document.querySelectorAll('[data-project-filter]')];
- const status=document.getElementById('project-filter-status');
- if(!cards.length)return;
- let active='all';
  const apply=()=>{
   const query=(search?.value||'').trim().toLocaleLowerCase('ru-RU');let count=0;
   cards.forEach(card=>{
